@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest-900: #0B2E14;
+  --color-forest-700: #123A1C;
+  --color-forest-500: #1E5C2E;
+  --color-gold-500: #C9A227;
+  --color-gold-300: #E4C765;
+  --color-maroon-700: #5C1A22;
+  --color-cocoa-800: #3E2415;
+  --color-cream-50: #FDFBF6;
+  --color-cream-100: #F5F0E6;
+  --color-ink-900: #16210F;
+  --color-ink-600: #4A5548;
+  --color-white: #FFFFFF;
+  --color-success: #2E7D32;
+  --color-sale: #B23A2E;
+  --color-border: #E4DDCB;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 4px 24px rgba(11, 46, 20, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--color-cream-50);
+  color: var(--color-ink-900);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-forest-900);
+}
+
+.brand-heading {
+  font-family: "Fraunces", serif;
+  letter-spacing: -0.02em;
+}
+
+.section-shell {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.brand-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-forest-700);
+  color: var(--color-cream-50);
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-button:hover {
+  transform: translateY(-2px);
+  background: var(--color-forest-500);
+}
+
+.brand-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-cream-100);
+  color: var(--color-forest-900);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.brand-button-secondary:hover {
+  transform: translateY(-2px);
+  background: var(--color-gold-300);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms ease, transform 480ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
