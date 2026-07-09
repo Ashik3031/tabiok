@@ -156,12 +156,12 @@ function Home() {
             </div>
             <div className="grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               {[
-                ["6–12 month", "shelf life"],
+                ["6–12", "months\nshelf life"],
                 ["100%", "preservative\nfree"],
                 ["Export", "ready"],
               ].map(([value, label]) => (
                 <div key={label} className="flex flex-col items-center justify-center h-full rounded-[18px] border border-white/15 bg-white/10 p-4 text-center">
-                  <div className="brand-heading text-2xl">{value}</div>
+                  <div className="brand-heading text-2xl whitespace-pre-line">{value}</div>
                   <div className="mt-1 text-sm uppercase tracking-[0.18em] text-[color:var(--color-cream-100)] whitespace-pre-line">{label}</div>
                 </div>
               ))}
