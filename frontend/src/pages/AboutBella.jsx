@@ -13,10 +13,10 @@ function AboutThabioka() {
       </div>
 
       <div className="flex flex-col justify-center gap-10 my-10 lg:flex-row mb-28">
-        <img src={heroImg} className="w-full lg:max-w-[550px] rounded" alt="About Thabioka Closet" />
+        <img src={heroImg} className="w-full lg:max-w-[550px] rounded" alt="About Thabioka " />
 
         <div className="flex flex-col items-start justify-center gap-6 max-w-2xl">
-          <p className="text-2xl font-semibold text-gray-700">Thabioka Closet</p>
+          <p className="text-2xl font-semibold text-gray-700">Thabioka </p>
           <p className="text-gray-600 leading-relaxed">
             Your trusted destination for authenticated luxury and contemporary fashion.
             We curate new and pre-loved bags, shoes, accessories, and ready-to-wear —
@@ -47,7 +47,7 @@ function AboutThabioka() {
             <p className="font-medium text-gray-700">Visit & Contact</p>
             <p>
               Novotel Dubai Al Barsha, API Trio Tower, Office 901, PO Box: 502626<br />
-              Phone: 800 THABIOKA (800 589) · Email: <a className="underline" href="mailto:info@thabiokacloset.com">info@thabiokacloset.com</a>
+              Phone: +91 7034185553 · Email: <a className="underline" href="mailto:info@thabioka.com">info@thabioka.com</a>
             </p>
           </div>
 

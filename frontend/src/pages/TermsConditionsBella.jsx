@@ -33,7 +33,7 @@ function TermsConditionsThabioka() {
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">1. Introduction</h2>
           <p>
-            Welcome to Thabioka Luxury Closet. These Terms &amp; Conditions (“Terms”) govern your
+            Welcome to Thabioka . These Terms &amp; Conditions (“Terms”) govern your
             use of our website and services, as well as any orders or sourcing requests placed
             with us. By accessing our site or confirming an order, you agree to comply with and
             be bound by these Terms.

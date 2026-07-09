@@ -9,7 +9,7 @@ function About() {
       <div className="w-full overflow-hidden border-b">
         <img
           src={assets.about_img}
-          alt="About Thabioka Luxury Closet"
+          alt="About Thabioka "
           className="w-full max-h-[520px] object-cover"
         />
       </div>
@@ -22,7 +22,7 @@ function About() {
       {/* Main copy */}
       <div className="max-w-5xl px-5 mx-auto my-10 text-lg leading-relaxed text-gray-700">
         <p className="mb-4">
-          <span className="font-semibold">Welcome to Thabioka Luxury Closet ✨</span>
+          <span className="font-semibold">Welcome to Thabioka  ✨</span>
         </p>
 
         <p className="mb-4">

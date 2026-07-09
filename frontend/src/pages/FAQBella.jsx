@@ -33,7 +33,7 @@ function FAQThabioka() {
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">1. How does ordering work?</h2>
           <p>
-            At Thabioka Luxury Closet, many of our pieces are sourced upon request. When you place an order,
+            At Thabioka , many of our pieces are sourced upon request. When you place an order,
             your payment method is only authorized—<em>not</em> charged immediately. Our team verifies
             availability within 24 hours through our trusted global network. Once your item is confirmed and
             reserved for you, payment is processed and your order moves into fulfilment.

@@ -143,33 +143,33 @@ const Navbar = () => {
   // };
 
   const handleLogout = async () => {
-  try {
-    axios.defaults.withCredentials = true;
+    try {
+      axios.defaults.withCredentials = true;
 
-    const { data } = await axios.post(`${backendUrl}/api/auth/logout`);
+      const { data } = await axios.post(`${backendUrl}/api/auth/logout`);
 
-    if (data.success) {
-      // 1️⃣ auth reset
-      setisLoggedin(false);
-      setuserData(null);
+      if (data.success) {
+        // 1️⃣ auth reset
+        setisLoggedin(false);
+        setuserData(null);
 
-      // 2️⃣ redux reset
-      dispatch(clearWishlist());
-      dispatch(clearCart());
+        // 2️⃣ redux reset
+        dispatch(clearWishlist());
+        dispatch(clearCart());
 
-      // 3️⃣ 🔥 IMPORTANT: clear guest storage
-      localStorage.removeItem("guest_cart");        // adjust key if different
-      localStorage.removeItem("guest_wishlist");    // adjust key if different
+        // 3️⃣ 🔥 IMPORTANT: clear guest storage
+        localStorage.removeItem("guest_cart");        // adjust key if different
+        localStorage.removeItem("guest_wishlist");    // adjust key if different
 
-      navigate("/");
-      toast.success(data.message);
-    } else {
-      toast.error("Logout failed. Please try again.");
+        navigate("/");
+        toast.success(data.message);
+      } else {
+        toast.error("Logout failed. Please try again.");
+      }
+    } catch (error) {
+      toast.error(`Error signing out: ${error.message}`);
     }
-  } catch (error) {
-    toast.error(`Error signing out: ${error.message}`);
-  }
-};
+  };
 
   const SendVerificationOtp = async () => {
     try {
@@ -184,7 +184,7 @@ const Navbar = () => {
     } catch (error) {
       toast.error(
         "Error sending OTP: " +
-          (error?.response?.data?.message || error.message)
+        (error?.response?.data?.message || error.message)
       );
     }
   };
@@ -207,7 +207,7 @@ const Navbar = () => {
             <Link to="/" className="shrink-0" aria-label="Thabioka Closet home">
               <img
                 src="/logo.png"
-                alt="Thabioka Closet"
+                alt="Thabioka"
                 className="block h-14 sm:h-16 w-auto object-contain"
                 loading="eager"
                 decoding="async"
@@ -413,15 +413,13 @@ const Navbar = () => {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-[60] sm:hidden ${
-          mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-[60] sm:hidden ${mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
         aria-hidden={!mobileMenuOpen}
       >
         <div
-          className={`absolute inset-0 bg-black/40 transition-opacity ${
-            mobileMenuOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/40 transition-opacity ${mobileMenuOpen ? "opacity-100" : "opacity-0"
+            }`}
           onClick={() => setMobileMenuOpen(false)}
         />
 

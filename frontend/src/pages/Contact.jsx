@@ -14,7 +14,7 @@ function Contact() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
         <p className="text-center text-gray-600">
           Have a question about an order, returns, or authentication?
-          We’re here to help — reach out to Thabioka Closet and we’ll respond promptly.
+          We’re here to help reach out to Thabioka and we’ll respond promptly.
         </p>
       </div>
 
@@ -24,7 +24,7 @@ function Contact() {
           {/* Image */}
           <img
             src={assets.about_img}
-            alt="Contact Thabioka Closet"
+            alt="Contact Thabioka"
             className="w-full rounded-xl shadow-sm lg:max-w-[580px] justify-self-center"
           />
 
@@ -32,14 +32,14 @@ function Contact() {
           <div className="flex flex-col gap-8">
             {/* Contact Info */}
             <div className="space-y-4">
-              <h3 className="text-2xl font-semibold text-gray-800">Thabioka Closet — Support</h3>
+              <h3 className="text-2xl font-semibold text-gray-800">Thabioka Support</h3>
               <p className="text-gray-600">
-                Novotel Dubai Al Barsha, API Trio Tower, Office 901<br />
-                PO Box: 502626
+                Manjeri, Malappuram District,Kerala, India<br />
+                Pincode: 502626
               </p>
               <p className="text-gray-600">
-                Phone: 800 THABIOKA (800 589)<br />
-                Email: <a href="mailto:info@thabiokacloset.com" className="underline">info@thabiokacloset.com</a>
+                Phone: +91 7034185553 <br />
+                Email: <a href="mailto:info@thabioka.com" className="underline">info@thabioka.com</a>
               </p>
               <p className="text-gray-600">
                 Hours: Mon–Fri 9 AM–8 PM GST · Sat 10 AM–8 PM GST · Sun Closed
@@ -62,8 +62,8 @@ function Contact() {
               </div>
             </div>
 
-           
-           
+
+
           </div>
         </div>
       </div>
