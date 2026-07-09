@@ -7,7 +7,7 @@ import axios from "axios";
 
 import { assets } from "../assets/assets";
 import { AppContext } from "../context/AppContext";
-import CurrencySwitcher from "./CurrencySwitcher";
+
 
 import {
   setQuery,
@@ -214,10 +214,7 @@ const Navbar = () => {
               />
             </Link>
 
-            {/* Currency switcher left (desktop) */}
-            <div className="hidden sm:block">
-              <CurrencySwitcher />
-            </div>
+
           </div>
 
           {/* Center: Desktop search (RESPONSIVE ✅) */}
@@ -452,10 +449,7 @@ const Navbar = () => {
             </button>
           </div>
 
-          {/* Currency in drawer (mobile ✅) */}
-          <div className="p-4 border-b">
-            <CurrencySwitcher className="w-full" />
-          </div>
+
 
           <nav className="p-4 flex flex-col gap-3 text-gray-800 bg-white">
             {!userData ? (
