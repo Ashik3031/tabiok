@@ -22,40 +22,27 @@ function About() {
       {/* Main copy */}
       <div className="max-w-5xl px-5 mx-auto my-10 text-lg leading-relaxed text-gray-700">
         <p className="mb-4">
-          <span className="font-semibold">Welcome to Thabioka  ✨</span>
+          <span className="font-semibold">Welcome to Thabioka</span>
         </p>
 
         <p className="mb-4">
-          Born from a shared passion for timeless style, Thabioka Luxury Closet was
-          created by Isathabioka and her mother, Thabioka, to redefine how luxury is
-          experienced. We specialize in sourcing the rare, the refined, and the
-          pieces that define individuality — from handbags and fine jewelry to
-          watches, ready-to-wear, and beyond.
+          Rooted in the rich culinary heritage of Kerala, Thabioka was created to bring the authentic taste of Malabar to the modern table. We specialize in crafting premium, 100% organic spice powders, healthy flours, and quick-to-prepare meals that never compromise on flavor or quality.
         </p>
 
         <p className="mb-4">
-          With a global network and trusted relationships across the world’s
-          leading fashion houses and boutiques, we provide our clients with
-          exclusive access to items that are often unavailable or sold out
-          elsewhere. Whether it’s a pair of newly released Chanel shoes, an
-          Hermès bag from a limited drop, or a special piece you’ve been
-          searching for — we make it happen.
+          From our signature Instant Tapioca Biriyani to our meticulously sourced Kashmiri Chilli and Coriander powders, every product is made with care. We believe that good food should be pure and accessible, which is why our entire range is completely free of added preservatives and crafted for optimal shelf life without artificial additives.
         </p>
 
         <p className="mb-4">
-          Based in Dubai, we proudly serve clients worldwide and offer
-          international shipping upon request. Each sourcing experience is
-          handled with care, discretion, and attention to detail — ensuring that
-          every client feels understood, valued, and inspired.
+          Whether you are looking for ready-to-cook export-quality meats or organic staples for your daily wellness ritual, Thabioka brings the finest ingredients directly to your kitchen. We proudly serve homes and export buyers worldwide, ensuring the true taste of Malabar is always within reach.
         </p>
 
         <p className="mb-2 font-semibold">
-          At Thabioka Luxury Closet, we make the impossible possible — bringing the
-          world’s most desired pieces within reach.
+          At Thabioka, we blend tradition with convenience — so you can enjoy wholesome, authentic meals anywhere, anytime.
         </p>
 
         <p className="italic text-gray-800">
-          Thabioka Luxury Closet — Curated. Desired. Delivered.
+          Thabioka — Pure. Authentic. Ready for You.
         </p>
       </div>
 
@@ -66,24 +53,21 @@ function About() {
 
       <div className="grid max-w-6xl gap-6 px-5 mx-auto mb-20 md:grid-cols-3">
         <div className="flex flex-col gap-3 p-8 transition border rounded-xl hover:shadow-md">
-          <b>Quality Assurance</b>
+          <b>100% Organic & Pure</b>
           <p className="text-base text-gray-600">
-            We meticulously select and vet each piece to ensure it meets our
-            stringent quality standards.
+            Our spice powders and healthy flours are crafted from the finest organic ingredients, completely free of added preservatives.
           </p>
         </div>
         <div className="flex flex-col gap-3 p-8 transition border rounded-xl hover:shadow-md">
-          <b>Convenience</b>
+          <b>Authentic Malabar Taste</b>
           <p className="text-base text-gray-600">
-            A smooth, concierge-style sourcing and ordering experience — from
-            request to delivery.
+            Every pouch is meticulously prepared to preserve the traditional, rich flavors of Kerala's culinary heritage.
           </p>
         </div>
         <div className="flex flex-col gap-3 p-8 transition border rounded-xl hover:shadow-md">
-          <b>Exceptional Service</b>
+          <b>Export-Ready Convenience</b>
           <p className="text-base text-gray-600">
-            Dedicated, discreet, and detail-oriented support to make every
-            client feel understood and valued.
+            From travel-friendly instant biriyani cups to high-quality resealable pouches, our products are designed for modern lifestyles.
           </p>
         </div>
       </div>
