@@ -6,12 +6,12 @@ import {
   cancelPayment,
 } from "../controllers/paymentController.js";
 import adminAuth from "../middlewares/adminAuth.middleware.js";
-import userAuth from "../middlewares/userAuth.js";
+import optionalAuth from "../middlewares/optionalAuth.js";
 
 const router = express.Router();
 
-router.post("/create-order", userAuth, createPaymentIntent);
-router.post("/verify", userAuth, verifyPayment);
+router.post("/create-order", optionalAuth, createPaymentIntent);
+router.post("/verify", optionalAuth, verifyPayment);
 
 // admin actions (protect these with admin auth middleware!)
 router.post("/capture", adminAuth, capturePayment);

@@ -11,7 +11,6 @@ export const createPaymentIntent = async (req, res) => {
   try {
     const { products, currency = "INR", metadata = {} } = req.body;
 
-    if (!req.user?._id) return res.status(401).json({ message: "Unauthorized" });
     if (!Array.isArray(products) || products.length === 0) {
       return res.status(400).json({ message: "Products are required" });
     }
@@ -30,13 +29,15 @@ export const createPaymentIntent = async (req, res) => {
 
     const amountInSmallestUnit = Math.round(totalAmount * 100);
 
+    const userId = req.user?._id || req.user?.id || null;
+
     const options = {
       amount: amountInSmallestUnit,
       currency: String(currency || "INR").toUpperCase(),
       receipt: `order_${Date.now()}`,
       notes: {
         ...metadata,
-        userId: String(req.user._id),
+        ...(userId ? { userId: String(userId) } : { isGuest: "true" }),
       },
     };
 
