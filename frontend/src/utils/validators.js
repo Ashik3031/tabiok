@@ -137,13 +137,13 @@ export const validateAddress = (addr = {}) => {
   if (!addr.unitNumber?.trim()) errs.unitNumber = "Flat/House no./Building is required.";
   else if (!isSafeText(addr.unitNumber)) errs.unitNumber = safeTextMsg;
 
-  if (!addr.buildingName?.trim()) errs.buildingName = "Colony/Street/Sector is required.";
+  if (!addr.buildingName?.trim()) errs.buildingName = "City/Street/Sector is required.";
   else if (!isSafeText(addr.buildingName)) errs.buildingName = safeTextMsg;
 
-  if (!addr.area?.trim()) errs.area = "Landmark/Locality is required.";
+  if (!addr.area?.trim()) errs.area = "Landmark is required.";
   else if (!isSafeText(addr.area)) errs.area = safeTextMsg;
 
-  if (!addr.city?.trim()) errs.city = "City/District is required.";
+  if (!addr.city?.trim()) errs.city = "District is required.";
   else if (!isSafeText(addr.city)) errs.city = safeTextMsg;
 
   if (!addr.state?.trim()) errs.state = "State is required.";
@@ -184,7 +184,7 @@ export const validateAddress = (addr = {}) => {
   maxLen("buildingName", "Building name", 80);
   maxLen("street", "Street", 80);
   maxLen("area", "Area", 60);
-  maxLen("city", "City/District", 60);
+  maxLen("city", "District", 60);
   maxLen("landmark", "Landmark", 80);
   maxLen("poBox", "PO Box", 20);
   maxLen("postalCode", "Pincode", 10);

@@ -53,6 +53,29 @@ export default function AddressForm({
 
   const handleBlur = () => setErrors(validateAddress(values));
 
+  const handlePincodeChange = async (e) => {
+    const pin = e.target.value;
+    setField("postalCode", pin);
+
+    if (pin.length === 6 && /^\d{6}$/.test(pin)) {
+      try {
+        const response = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await response.json();
+        
+        if (data && data[0] && data[0].Status === "Success" && data[0].PostOffice && data[0].PostOffice.length > 0) {
+          const postOffice = data[0].PostOffice[0];
+          setValues((prev) => ({
+            ...prev,
+            city: postOffice.District || prev.city,
+            state: postOffice.State || prev.state,
+          }));
+        }
+      } catch (error) {
+        console.error("Error fetching pincode details:", error);
+      }
+    }
+  };
+
   return (
     <div className="bg-gray-50 rounded-lg p-6">
       {title ? <h3 className="text-xl font-medium mb-4">{title}</h3> : null}
@@ -122,20 +145,7 @@ export default function AddressForm({
         {errors.phone && <p className="text-red-600 text-sm mt-1">{errors.phone}</p>}
       </div>
 
-      {/* Address Type */}
-      <div className="mb-3">
-        <label className="block text-sm font-medium text-gray-700 mb-1">Address Type</label>
-        <select
-          value={String(values.addressType ?? "apartment")}
-          onChange={(e) => setField("addressType", e.target.value)}
-          onBlur={handleBlur}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white"
-        >
-          <option value="apartment">Apartment</option>
-          <option value="villa">Villa</option>
-          <option value="office">Office</option>
-        </select>
-      </div>
+
 
       {/* Flat & Colony */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -155,7 +165,7 @@ export default function AddressForm({
         </div>
 
         <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">Colony / Street / Sector</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">City / Street / Sector</label>
           <input
             type="text"
             value={String(values.buildingName ?? "")}
@@ -164,44 +174,18 @@ export default function AddressForm({
             className={`w-full px-4 py-2 border rounded-lg ${
               errors.buildingName ? "border-red-400" : "border-gray-300"
             }`}
-            placeholder="Colony, Street, Sector, Village"
+            placeholder="City, Street, Sector, Village"
           />
           {errors.buildingName && <p className="text-red-600 text-sm mt-1">{errors.buildingName}</p>}
         </div>
       </div>
 
-      {/* Street (optional) */}
-      <div className="mb-3">
-        <label className="block text-sm font-medium text-gray-700 mb-1">Street (optional)</label>
-        <input
-          type="text"
-          value={String(values.street ?? "")}
-          onChange={(e) => setField("street", e.target.value)}
-          onBlur={handleBlur}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-          placeholder="Street / Road name (optional)"
-        />
-      </div>
 
-      {/* Area & City */}
+
+      {/* City / District & State */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">Landmark / Locality</label>
-          <input
-            type="text"
-            value={String(values.area ?? "")}
-            onChange={(e) => setField("area", e.target.value)}
-            onBlur={handleBlur}
-            className={`w-full px-4 py-2 border rounded-lg ${
-              errors.area ? "border-red-400" : "border-gray-300"
-            }`}
-            placeholder="e.g. Near Metro Station, Locality"
-          />
-          {errors.area && <p className="text-red-600 text-sm mt-1">{errors.area}</p>}
-        </div>
-
-        <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">City / District</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">District</label>
           <input
             type="text"
             value={String(values.city ?? "")}
@@ -210,73 +194,63 @@ export default function AddressForm({
             className={`w-full px-4 py-2 border rounded-lg ${
               errors.city ? "border-red-400" : "border-gray-300"
             }`}
-            placeholder="e.g. Kochi, Mumbai"
+            placeholder="e.g. Ernakulam, Malappuram"
           />
           {errors.city && <p className="text-red-600 text-sm mt-1">{errors.city}</p>}
         </div>
-      </div>
-
-      {/* State */}
-      <div className="mb-3">
-        <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
-        <select
-          value={String(values.state ?? "")}
-          onChange={(e) => setField("state", e.target.value)}
-          onBlur={handleBlur}
-          className={`w-full px-4 py-2 border rounded-lg bg-white ${
-            errors.state ? "border-red-400" : "border-gray-300"
-          }`}
-        >
-          <option value="">Select State</option>
-          {STATES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-        {errors.state && <p className="text-red-600 text-sm mt-1">{errors.state}</p>}
-      </div>
-
-      {/* Landmark + PO Box + Pincode */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">Landmark (optional)</label>
-          <input
-            type="text"
-            value={String(values.landmark ?? "")}
-            onChange={(e) => setField("landmark", e.target.value)}
-            onBlur={handleBlur}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-            placeholder="Near..."
-          />
-        </div>
 
         <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">PO Box (optional)</label>
-          <input
-            type="text"
-            value={String(values.poBox ?? "")}
-            onChange={(e) => setField("poBox", e.target.value)}
+          <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+          <select
+            value={String(values.state ?? "")}
+            onChange={(e) => setField("state", e.target.value)}
             onBlur={handleBlur}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-            placeholder="e.g. 12345"
-          />
-        </div>
-
-        <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
-          <input
-            type="text"
-            value={String(values.postalCode ?? "")}
-            onChange={(e) => setField("postalCode", e.target.value)}
-            onBlur={handleBlur}
-            className={`w-full px-4 py-2 border rounded-lg ${
-              errors.postalCode ? "border-red-400" : "border-gray-300"
+            className={`w-full px-4 py-2 border rounded-lg bg-white ${
+              errors.state ? "border-red-400" : "border-gray-300"
             }`}
-            placeholder="e.g. 682001"
-          />
-          {errors.postalCode && <p className="text-red-600 text-sm mt-1">{errors.postalCode}</p>}
+          >
+            <option value="">Select State</option>
+            {STATES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          {errors.state && <p className="text-red-600 text-sm mt-1">{errors.state}</p>}
         </div>
+      </div>
+
+      {/* Pincode */}
+      <div className="mb-3">
+        <label className="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
+        <input
+          type="text"
+          value={String(values.postalCode ?? "")}
+          onChange={handlePincodeChange}
+          onBlur={handleBlur}
+          className={`w-full px-4 py-2 border rounded-lg ${
+            errors.postalCode ? "border-red-400" : "border-gray-300"
+          }`}
+          placeholder="e.g. 682001"
+          maxLength={6}
+        />
+        {errors.postalCode && <p className="text-red-600 text-sm mt-1">{errors.postalCode}</p>}
+      </div>
+
+      {/* Landmark */}
+      <div className="mb-3">
+        <label className="block text-sm font-medium text-gray-700 mb-1">Landmark</label>
+        <input
+          type="text"
+          value={String(values.area ?? "")}
+          onChange={(e) => setField("area", e.target.value)}
+          onBlur={handleBlur}
+          className={`w-full px-4 py-2 border rounded-lg ${
+            errors.area ? "border-red-400" : "border-gray-300"
+          }`}
+          placeholder="e.g. Near Metro Station, Locality"
+        />
+        {errors.area && <p className="text-red-600 text-sm mt-1">{errors.area}</p>}
       </div>
 
       <div className="flex gap-3 pt-4">

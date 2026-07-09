@@ -197,9 +197,9 @@ export default function AddressPicker({ backendUrl, onChange, isLoggedin }) {
       e.phone = "Enter a valid 10-digit Indian mobile number (e.g. 9876543210).";
 
     if (!d.unitNumber.trim()) e.unitNumber = "Flat/House no./Building is required.";
-    if (!d.buildingName.trim()) e.buildingName = "Colony/Street/Sector is required.";
-    if (!d.area.trim()) e.area = "Landmark/Locality is required.";
-    if (!d.city.trim()) e.city = "City/District is required.";
+    if (!d.buildingName.trim()) e.buildingName = "City/Street/Sector is required.";
+    if (!d.area.trim()) e.area = "Landmark is required.";
+    if (!d.city.trim()) e.city = "District is required.";
     if (!d.state.trim()) e.state = "State is required.";
 
     if (d.state && !STATES.includes(d.state))
@@ -446,30 +446,12 @@ export default function AddressPicker({ backendUrl, onChange, isLoggedin }) {
               </div>
             ))}
 
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">Address Type</label>
-              <select
-                value={draft.addressType}
-                onChange={(e) => setDraft((p) => ({ ...p, addressType: e.target.value }))}
-                className={`w-full border p-2 rounded text-sm ${
-                  errors.addressType ? "border-red-400" : "border-gray-300"
-                }`}
-              >
-                <option value="apartment">Apartment</option>
-                <option value="villa">Villa</option>
-                <option value="office">Office</option>
-              </select>
-              {errors.addressType ? (
-                <p className="text-xs text-red-600 mt-1">{errors.addressType}</p>
-              ) : null}
-            </div>
+
 
             {[
               { key: "unitNumber", label: "Flat / House no. / Building", placeholder: "Flat, House no., Building, Company" },
-              { key: "buildingName", label: "Colony / Street / Sector", placeholder: "Colony, Street, Sector, Village" },
-              { key: "street", label: "Street (optional)", placeholder: "Street / Road (optional)" },
-              { key: "area", label: "Landmark / Locality", placeholder: "e.g. Near Metro Station, Locality" },
-              { key: "city", label: "City / District", placeholder: "e.g. Kochi, Mumbai" },
+              { key: "buildingName", label: "City / Street / Sector", placeholder: "City, Street, Sector, Village" },
+              { key: "city", label: "District", placeholder: "e.g. Ernakulam, Malappuram" },
             ].map(({ key, label, placeholder }) => (
               <div key={key}>
                 <label className="block text-sm text-gray-600 mb-1">{label}</label>
@@ -506,34 +488,52 @@ export default function AddressPicker({ backendUrl, onChange, isLoggedin }) {
               {errors.state ? <p className="text-xs text-red-600 mt-1">{errors.state}</p> : null}
             </div>
 
-            {[
-              { key: "landmark", label: "Landmark (optional)", placeholder: "Near..." },
-              { key: "poBox", label: "PO Box (optional)", placeholder: "12345" },
-            ].map(({ key, label, placeholder }) => (
-              <div key={key}>
-                <label className="block text-sm text-gray-600 mb-1">{label}</label>
-                <input
-                  placeholder={placeholder}
-                  value={draft[key] || ""}
-                  onChange={(e) => setDraft((prev) => ({ ...prev, [key]: e.target.value }))}
-                  onBlur={() => setErrors(validateDraft(draft))}
-                  className="w-full border border-gray-300 p-2 rounded text-sm"
-                />
-              </div>
-            ))}
-
             <div>
               <label className="block text-sm text-gray-600 mb-1">Pincode</label>
               <input
                 placeholder="e.g. 682001"
                 value={draft.postalCode || ""}
-                onChange={(e) => setDraft((prev) => ({ ...prev, postalCode: e.target.value }))}
+                onChange={async (e) => {
+                  const pin = e.target.value;
+                  setDraft((prev) => ({ ...prev, postalCode: pin }));
+                  if (pin.length === 6 && /^\d{6}$/.test(pin)) {
+                    try {
+                      const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+                      const data = await res.json();
+                      if (data && data[0] && data[0].Status === "Success" && data[0].PostOffice && data[0].PostOffice.length > 0) {
+                        const po = data[0].PostOffice[0];
+                        setDraft((prev) => ({
+                          ...prev,
+                          city: po.District || prev.city,
+                          state: po.State || prev.state,
+                        }));
+                      }
+                    } catch (error) {
+                      console.error("Error fetching pincode", error);
+                    }
+                  }
+                }}
                 onBlur={() => setErrors(validateDraft(draft))}
+                maxLength={6}
                 className={`w-full border p-2 rounded text-sm ${
                   errors.postalCode ? "border-red-400" : "border-gray-300"
                 }`}
               />
               {errors.postalCode ? <p className="text-xs text-red-600 mt-1">{errors.postalCode}</p> : null}
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-600 mb-1">Landmark</label>
+              <input
+                placeholder="e.g. Near Metro Station, Locality"
+                value={draft.area || ""}
+                onChange={(e) => setDraft((prev) => ({ ...prev, area: e.target.value }))}
+                onBlur={() => setErrors(validateDraft(draft))}
+                className={`w-full border p-2 rounded text-sm ${
+                  errors.area ? "border-red-400" : "border-gray-300"
+                }`}
+              />
+              {errors.area ? <p className="text-xs text-red-600 mt-1">{errors.area}</p> : null}
             </div>
           </div>
 
