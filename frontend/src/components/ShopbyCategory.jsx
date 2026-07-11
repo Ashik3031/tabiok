@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Heart, ShoppingBag, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, ShoppingCart } from "lucide-react";
 import { fetchCategories } from "../features/category/categorySlice";
 import { getAllProducts } from "../features/product/productSlice";
 
@@ -23,6 +23,204 @@ const getImageUrl = (product) => {
 
 const getPrice = (product) => Number(product?.price ?? product?.salePrice ?? product?.offerPrice ?? 0);
 const getSalePrice = (product) => Number(product?.salePrice ?? product?.offerPrice ?? product?.price ?? 0);
+
+function ProductCard({ product }) {
+  const [qty, setQty] = useState(1);
+  const navigate = useNavigate();
+  const salePrice = getSalePrice(product);
+  const originalPrice = getPrice(product);
+  const hasDiscount = salePrice > 0 && originalPrice > salePrice;
+  const discountPct = hasDiscount ? Math.round(((originalPrice - salePrice) / originalPrice) * 100) : 0;
+  const productId = product?._id || product?.id || product?.slug || "";
+
+  const handleCardOpen = () => {
+    if (!productId) return;
+    navigate(`/product/${productId}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleCardKeyDown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleCardOpen();
+    }
+  };
+
+  return (
+    <article className="group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[24px] border border-[#E8E2D6] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition hover:shadow-[0_16px_36px_rgba(29,77,46,0.12)] snap-start">
+      <div className="relative">
+        <div className="absolute right-3 top-3 z-20 flex gap-2">
+          <Link
+            to="/wishlist"
+            onClick={(event) => event.stopPropagation()}
+            aria-label="Go to wishlist"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[color:var(--color-forest-900)] shadow-sm backdrop-blur transition hover:bg-white"
+          >
+            <Heart className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/cart"
+            onClick={(event) => event.stopPropagation()}
+            aria-label="Go to cart"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[color:var(--color-forest-900)] shadow-sm backdrop-blur transition hover:bg-white"
+          >
+            <ShoppingCart className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={handleCardOpen}
+          onKeyDown={handleCardKeyDown}
+          className="cursor-pointer"
+        >
+          <div className="relative overflow-hidden bg-[#F8F5EF]">
+            {hasDiscount && (
+              <span className="absolute left-3 top-3 z-10 rounded-md bg-[#1D4D2E] px-2.5 py-1 text-xs font-bold text-white">
+                -{discountPct}%
+              </span>
+            )}
+            <img
+              src={getImageUrl(product)}
+              alt={product.name || product.title || "Product"}
+              className="h-64 w-full object-contain p-4 transition duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="flex flex-1 flex-col gap-2.5 p-5">
+            <h4 className="line-clamp-2 min-h-[2.75rem] text-base font-semibold leading-tight text-[color:var(--color-forest-900)]">
+              {product.name || product.title || "Signature pick"}
+            </h4>
+
+            <div className="flex items-center gap-2">
+              {hasDiscount ? (
+                <>
+                  <span className="text-sm text-slate-400 line-through">₹{originalPrice.toFixed(2)}</span>
+                  <span className="text-lg font-bold text-[color:var(--color-forest-900)]">₹{salePrice.toFixed(2)}</span>
+                </>
+              ) : (
+                <span className="text-lg font-bold text-[color:var(--color-forest-900)]">₹{(originalPrice || salePrice).toFixed(2)}</span>
+              )}
+            </div>
+
+            <div className="mt-auto flex items-center gap-2 pt-1">
+              <div className="relative">
+                <select
+                  value={qty}
+                  onChange={(e) => setQty(Number(e.target.value))}
+                  className="h-11 appearance-none rounded-full border border-[#E8E2D6] bg-white pl-4 pr-8 text-sm font-medium text-[color:var(--color-forest-900)] outline-none"
+                >
+                  {Array.from({ length: 9 }).map((_, i) => (
+                    <option key={i + 1} value={i + 1}>
+                      {i + 1}
+                    </option>
+                  ))}
+                </select>
+                <ChevronRight className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rotate-90 text-[color:var(--color-forest-500)]" />
+              </div>
+              <Link
+                to="/cart"
+                onClick={(event) => event.stopPropagation()}
+                aria-label="Go to cart"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1D4D2E] text-white transition hover:bg-[#163b23]"
+              >
+                <ShoppingCart className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CategoryRow({ category, reversed }) {
+  const scrollerRef = useRef(null);
+
+  const scrollByAmount = (dir) => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    node.scrollBy({ left: dir * (node.clientWidth * 0.8), behavior: "smooth" });
+  };
+
+  const textBlock = (
+    <div className="flex flex-col justify-center gap-6 lg:w-[300px] lg:shrink-0">
+      <div>
+        <h2 className="brand-heading text-3xl leading-[1.05] text-[color:var(--color-forest-900)] sm:text-4xl">
+          Most
+          <br />
+          Popular
+          <br />
+          {category.name}
+        </h2>
+      </div>
+
+      <Link
+        to={`/c/${category.id}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="inline-flex w-fit items-center gap-2 rounded-full bg-[#1D4D2E] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163b23]"
+      >
+        View All
+      </Link>
+
+      <p className="text-2xl font-extrabold tracking-tight text-[color:var(--color-forest-500)]">
+        {category.name}
+      </p>
+    </div>
+  );
+
+  const productsBlock = (
+    <div className="relative min-w-0 flex-1">
+      <div
+        ref={scrollerRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {category.products.map((product) => (
+          <ProductCard key={product._id || product.id} product={product} />
+        ))}
+      </div>
+
+      {category.products.length > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            aria-label="Previous products"
+            onClick={() => scrollByAmount(-1)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E2D6] bg-white text-[color:var(--color-forest-900)] shadow-sm transition hover:bg-[#F8F5EF]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next products"
+            onClick={() => scrollByAmount(1)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E2D6] bg-white text-[color:var(--color-forest-900)] shadow-sm transition hover:bg-[#F8F5EF]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-8 rounded-[32px] border border-[#E8E2D6] bg-[#F8F5EF] p-6 sm:p-8 lg:flex-row lg:items-stretch">
+      {reversed ? (
+        <>
+          {productsBlock}
+          {textBlock}
+        </>
+      ) : (
+        <>
+          {textBlock}
+          {productsBlock}
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function ShopbyCategory() {
   const dispatch = useDispatch();
@@ -68,34 +266,24 @@ export default function ShopbyCategory() {
         description: categoryDescription,
         image: cat.image || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
         slug: cat.slug || categoryName.toLowerCase().replace(/\s+/g, "-"),
-        products: matchedProducts.slice(0, 4),
+        products: matchedProducts.slice(0, 8),
       };
     });
   }, [categories, productItems]);
 
   return (
     <section className="section-shell reveal">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[color:var(--color-forest-500)]">Shop by category</p>
-          <h2 className="brand-heading mt-2 text-2xl text-[color:var(--color-forest-900)] sm:text-3xl">Curated favourites for every table.</h2>
-        </div>
-        <Link to="/products" className="brand-button-secondary px-4 py-2 text-sm font-semibold">
-          Browse collection <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-
       {(categoriesLoading || productsLoading) && !showcaseCategories.length && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-56 animate-pulse rounded-[32px] border border-[color:var(--color-border)] bg-[color:var(--color-cream-50)]" />
+            <div key={index} className="h-72 animate-pulse rounded-[32px] border border-[color:var(--color-border)] bg-[color:var(--color-cream-50)]" />
           ))}
         </div>
       )}
 
       {categoriesError && <p className="mb-4 text-sm text-[color:var(--color-sale)]">Error: {categoriesError}</p>}
 
-      <div className="space-y-5">
+      <div className="space-y-8">
         {showcaseCategories.map((category, index) => (
           <motion.div
             key={category.id}
@@ -103,108 +291,8 @@ export default function ShopbyCategory() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: index * 0.06 }}
-            className="overflow-hidden rounded-[32px] border border-[#E8E2D6] bg-[#F8F5EF] p-4 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-6 lg:p-8"
           >
-            <div className="grid gap-6 lg:grid-cols-[minmax(220px,280px)_minmax(0,1fr)]">
-              <div className="relative flex flex-col justify-between rounded-[24px] border border-[#E8E2D6] bg-white/70 p-6 sm:p-7">
-                <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                  <p className="pointer-events-none absolute right-2 top-2 text-6xl font-black uppercase tracking-[0.2em] text-[#1D4D2E]/10">
-                    {category.name}
-                  </p>
-                </div>
-                <div className="relative z-10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[color:var(--color-forest-500)]">Featured range</p>
-                  <h3 className="mt-3 text-3xl font-bold leading-tight text-[color:var(--color-forest-900)] sm:text-[2.2rem]">
-                    {category.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-[color:var(--color-ink-600)]">{category.description}</p>
-                </div>
-                <div className="relative z-10 mt-8 flex items-center gap-3">
-                  <Link
-                    to={`/c/${category.id}`}
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1D4D2E] px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#163b23]"
-                  >
-                    View All <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <span className="rounded-full border border-[#E8E2D6] bg-[#F8F5EF] px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C89A2B]">
-                    Premium Picks
-                  </span>
-                </div>
-              </div>
-
-              <div className="overflow-x-auto pb-2 lg:overflow-visible">
-                <div className="flex gap-4 lg:grid lg:grid-cols-2 xl:grid-cols-4">
-                  {productsLoading && !category.products.length ? (
-                    Array.from({ length: 3 }).map((_, productIndex) => (
-                      <div key={productIndex} className="min-w-[220px] flex-1 animate-pulse rounded-[24px] border border-[#E8E2D6] bg-white p-3 lg:min-w-0">
-                        <div className="h-36 rounded-[18px] bg-[color:var(--color-cream-100)]" />
-                        <div className="mt-3 h-4 w-3/4 rounded bg-[color:var(--color-cream-100)]" />
-                        <div className="mt-2 h-3 w-1/2 rounded bg-[color:var(--color-cream-100)]" />
-                      </div>
-                    ))
-                  ) : (
-                    category.products.map((product) => {
-                      const salePrice = getSalePrice(product);
-                      const originalPrice = getPrice(product);
-                      const hasDiscount = salePrice > 0 && originalPrice > salePrice;
-
-                      return (
-                        <motion.article
-                          key={product._id || product.id}
-                          whileHover={{ y: -6, scale: 1.02, boxShadow: "0 20px 45px rgba(29,77,46,0.12)" }}
-                          transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                          className="group min-w-[220px] flex-1 overflow-hidden rounded-[24px] border border-[#E8E2D6] bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.05)] lg:min-w-0"
-                        >
-                          <div className="relative overflow-hidden rounded-[18px]">
-                            {hasDiscount && (
-                              <span className="absolute left-3 top-3 z-10 rounded-full bg-[#C89A2B] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
-                                Save {Math.round(((originalPrice - salePrice) / originalPrice) * 100)}%
-                              </span>
-                            )}
-                            <img
-                              src={getImageUrl(product)}
-                              alt={product.name || product.title || category.name}
-                              className="h-36 w-full object-cover transition duration-300 group-hover:scale-105"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between opacity-0 transition group-hover:opacity-100">
-                              <button className="rounded-full bg-white/90 p-2 text-[#1D4D2E] shadow" aria-label="Add to wishlist">
-                                <Heart className="h-4 w-4" />
-                              </button>
-                              <button className="rounded-full bg-[#1D4D2E] p-2 text-white shadow" aria-label="Add to cart">
-                                <ShoppingBag className="h-4 w-4" />
-                              </button>
-                            </div>
-                          </div>
-
-                          <div className="mt-3 space-y-2">
-                            <div className="flex items-center gap-1 text-sm text-[#C89A2B]">
-                              <Star className="h-4 w-4 fill-current" />
-                              <span className="text-[#1D4D2E]">{product.rating || "4.8"}</span>
-                            </div>
-                            <h4 className="text-base font-semibold text-[color:var(--color-forest-900)]">{product.name || product.title || "Signature pick"}</h4>
-                            <div className="flex items-center gap-2">
-                              {hasDiscount ? (
-                                <>
-                                  <span className="text-sm text-slate-400 line-through">₹{originalPrice}</span>
-                                  <span className="text-base font-semibold text-[#1D4D2E]">₹{salePrice}</span>
-                                </>
-                              ) : (
-                                <span className="text-base font-semibold text-[#1D4D2E]">₹{originalPrice || salePrice}</span>
-                              )}
-                            </div>
-                            <button className="mt-2 inline-flex w-full items-center justify-center rounded-full border border-[#E8E2D6] bg-[#F8F5EF] px-3 py-2 text-sm font-semibold text-[#1D4D2E] transition hover:bg-[#1D4D2E] hover:text-white">
-                              Add to Cart
-                            </button>
-                          </div>
-                        </motion.article>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            </div>
+            <CategoryRow category={category} reversed={index % 2 === 1} />
           </motion.div>
         ))}
       </div>

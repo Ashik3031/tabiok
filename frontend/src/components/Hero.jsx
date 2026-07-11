@@ -38,8 +38,8 @@ const Hero = () => {
     {
       id: 1,
       eyebrow: "Formulations",
-      titlePrefix: "Whole body health starts ",
-      italicWords: "in the gut.",
+      titlePrefix: "Authentic Kerala Flavor, ",
+      italicWords: "Ready in Minutes",
       cta: "Shop Now",
       href: "/products",
       image: heroHandImg
@@ -47,8 +47,8 @@ const Hero = () => {
     {
       id: 2,
       eyebrow: "Staples",
-      titlePrefix: "Pure botanical ingredients ",
-      italicWords: "for your skin.",
+      titlePrefix: "Freshly Ground.",
+      italicWords: "Naturally Flavorful.",
       cta: "Explore Collection",
       href: "/products",
       image: heroLeafImg
@@ -56,8 +56,8 @@ const Hero = () => {
     {
       id: 3,
       eyebrow: "Essentials",
-      titlePrefix: "Elevate your daily ",
-      italicWords: "wellness ritual.",
+      titlePrefix: "From the Heart of Malabar",
+      italicWords: "to Your Kitchen.",
       cta: "View All",
       href: "/products",
       image: heroImg

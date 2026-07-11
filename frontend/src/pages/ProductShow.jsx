@@ -8,21 +8,21 @@ import { useState } from "react";
 // main image's resting rotation so it doesn't stand perfectly straight.
 const PRODUCTS = [
     {
-        id: "product-1",
-        name: "Product Name One",
+        id: "tapioca-biriyani",
+        name: "",
         image: "../../public/images/masala.png",
         circle: "var(--color-gold-500)",
         tilt: "-4deg",
         accents: [
             {
                 src: "../../public/images/pepper.png",
-                style: { top: "22%", right: "28%", width: "140px" },
+                style: { top: "22%", right: "24%", width: "clamp(46px, 15vw, 140px)" },
                 floatDelay: "0s",
                 floatDuration: "4.5s",
             },
             {
                 src: "../../public/images/taioca.png",
-                style: { top: "50%", left: "28%", width: "170px" },
+                style: { top: "50%", left: "24%", width: "clamp(54px, 17vw, 170px)" },
                 floatDelay: "0.6s",
                 floatDuration: "5.2s",
             },
@@ -31,20 +31,20 @@ const PRODUCTS = [
 
     {
         id: "product-2",
-        name: "Product Name Two",
+        name: "tapioca-biriyani",
         image: "../../public/images/chicken.png",
         circle: "var(--color-maroon-700)",
         tilt: "3deg",
         accents: [
             {
                 src: "../../public/images/chickenleg.png",
-                style: { top: "22%", left: "28%", width: "145px" },
+                style: { top: "22%", left: "24%", width: "clamp(48px, 15vw, 145px)" },
                 floatDelay: "0.2s",
                 floatDuration: "4.8s",
             },
             {
                 src: "../../public/images/pepper.png",
-                style: { top: "48%", right: "28%", width: "160px" },
+                style: { top: "48%", right: "24%", width: "clamp(51px, 16vw, 160px)" },
                 floatDelay: "0.9s",
                 floatDuration: "5.5s",
             },
@@ -53,20 +53,20 @@ const PRODUCTS = [
 
     {
         id: "product-3",
-        name: "Product Name Three",
+        name: "tapioca-biriyani",
         image: "../../public/images/fish.png",
         circle: "var(--color-forest-500)",
         tilt: "-3deg",
         accents: [
             {
                 src: "../../public/images/fishpice.png",
-                style: { top: "20%", right: "28%", width: "145px" },
+                style: { top: "20%", right: "24%", width: "clamp(48px, 15vw, 145px)" },
                 floatDelay: "0.1s",
                 floatDuration: "4.6s",
             },
             {
                 src: "../../public/images/onion.png",
-                style: { top: "50%", left: "28%", width: "155px" },
+                style: { top: "50%", left: "24%", width: "clamp(50px, 15.5vw, 155px)" },
                 floatDelay: "0.7s",
                 floatDuration: "5.1s",
             },
@@ -75,20 +75,20 @@ const PRODUCTS = [
 
     {
         id: "product-4",
-        name: "Product Name Four",
+        name: "tapioca-biriyani",
         image: "../../public/images/buffalo.png",
         circle: "var(--color-cocoa-800)",
         tilt: "4deg",
         accents: [
             {
                 src: "../../public/images/beef.png",
-                style: { top: "22%", left: "28%", width: "145px" },
+                style: { top: "22%", left: "24%", width: "clamp(48px, 15vw, 145px)" },
                 floatDelay: "0.3s",
                 floatDuration: "4.9s",
             },
             {
                 src: "../../public/images/garlic.png",
-                style: { top: "50%", right: "28%", width: "160px" },
+                style: { top: "50%", right: "24%", width: "clamp(51px, 16vw, 160px)" },
                 floatDelay: "1s",
                 floatDuration: "5.3s",
             },
@@ -131,13 +131,13 @@ export default function ProductShowcase() {
 
     return (
         <section
-            className="relative w-full flex flex-col items-center justify-center overflow-hidden"
-            style={{ minHeight: "620px", padding: "2rem 0 3rem" }}
+            className="relative w-full flex flex-col items-center justify-center overflow-hidden showcase-section"
+            style={{ minHeight: "clamp(440px, 90vw, 620px)", padding: "2rem 0 3rem" }}
         >
             {/* atmospheric backdrop headline */}
             <div
                 aria-hidden="true"
-                className="brand-heading absolute select-none pointer-events-none"
+                className="brand-heading absolute select-none pointer-events-none showcase-backdrop"
                 style={{
                     top: "-2.2rem",
                     left: "50%",
@@ -158,7 +158,7 @@ export default function ProductShowcase() {
                 className="relative w-full flex items-center justify-between"
                 style={{
                     maxWidth: "1200px",
-                    padding: "0 1.5rem",
+                    padding: "0 1.25rem",
                     borderTop: "1px dashed var(--color-border)",
                     paddingTop: "1.1rem",
                     zIndex: 2,
@@ -178,17 +178,22 @@ export default function ProductShowcase() {
 
             {/* stage: circle + accents + product image + arrows */}
             <div
-                className="relative w-full flex items-center justify-between"
-                style={{ maxWidth: "1200px", padding: "0 1.5rem", height: "510px", zIndex: 2 }}
+                className="relative w-full flex items-center justify-between showcase-stage"
+                style={{
+                    maxWidth: "1200px",
+                    padding: "0 0.5rem",
+                    height: "clamp(320px, 82vw, 510px)",
+                    zIndex: 2,
+                }}
             >
                 {/* prev arrow */}
                 <button
                     onClick={() => go(-1)}
                     aria-label="Previous product"
-                    className="flex items-center justify-center rounded-full shrink-0"
+                    className="flex items-center justify-center rounded-full shrink-0 showcase-arrow"
                     style={{
-                        width: "52px",
-                        height: "52px",
+                        width: "clamp(36px, 9vw, 52px)",
+                        height: "clamp(36px, 9vw, 52px)",
                         backgroundColor: "var(--color-cream-100)",
                         color: "var(--color-forest-900)",
                         border: "1px solid var(--color-border)",
@@ -198,17 +203,17 @@ export default function ProductShowcase() {
                     onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-2px)")}
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
-                    <ArrowLeft />
+                    <ArrowLeft style={{ width: "clamp(16px, 4vw, 20px)", height: "clamp(16px, 4vw, 20px)" }} />
                 </button>
 
                 {/* center stage */}
-                <div className="relative flex-1 flex items-center justify-center h-full">
+                <div className="relative flex-1 flex items-center justify-center h-full" style={{ minWidth: 0 }}>
                     {/* pulsing color circle */}
                     <div
                         className="absolute rounded-full"
                         style={{
-                            width: "430px",
-                            height: "430px",
+                            width: "clamp(220px, 78vw, 430px)",
+                            height: "clamp(220px, 78vw, 430px)",
                             backgroundColor: current.circle,
                             transition: "background-color 480ms ease",
                             animation: "circlePulse 5.5s ease-in-out infinite",
@@ -222,9 +227,11 @@ export default function ProductShowcase() {
                             src={a.src}
                             alt=""
                             aria-hidden="true"
-                            className="absolute"
+                            className="absolute showcase-accent"
                             style={{
                                 ...a.style,
+                                maxWidth: "26%",
+                                height: "auto",
                                 animation: `showcaseIn 520ms cubic-bezier(0.16,1,0.3,1), floatY ${a.floatDuration} ease-in-out ${a.floatDelay} infinite`,
                                 filter: "drop-shadow(0 10px 14px rgba(0,0,0,0.15))",
                                 zIndex: 100,
@@ -239,13 +246,15 @@ export default function ProductShowcase() {
                         style={{
                             animation: "showcaseIn 520ms cubic-bezier(0.16,1,0.3,1)",
                             zIndex: 20,
+                            maxWidth: "72%",
                         }}
                     >
                         <img
                             src={current.image}
                             alt={current.name}
                             style={{
-                                maxHeight: "540px",
+                                maxHeight: "clamp(240px, 62vw, 540px)",
+                                maxWidth: "100%",
                                 width: "auto",
                                 transformOrigin: "bottom center",
                                 animation: `mainSway 6s ease-in-out infinite`,
@@ -260,10 +269,10 @@ export default function ProductShowcase() {
                 <button
                     onClick={() => go(1)}
                     aria-label="Next product"
-                    className="flex items-center justify-center rounded-full shrink-0"
+                    className="flex items-center justify-center rounded-full shrink-0 showcase-arrow"
                     style={{
-                        width: "52px",
-                        height: "52px",
+                        width: "clamp(36px, 9vw, 52px)",
+                        height: "clamp(36px, 9vw, 52px)",
                         backgroundColor: "var(--color-cream-100)",
                         color: "var(--color-forest-900)",
                         border: "1px solid var(--color-border)",
@@ -273,7 +282,7 @@ export default function ProductShowcase() {
                     onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-2px)")}
                     onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
-                    <ArrowRight />
+                    <ArrowRight style={{ width: "clamp(16px, 4vw, 20px)", height: "clamp(16px, 4vw, 20px)" }} />
                 </button>
             </div>
 
@@ -302,7 +311,7 @@ export default function ProductShowcase() {
                 className="relative w-full flex flex-col items-center"
                 style={{
                     maxWidth: "1200px",
-                    padding: "0 1.5rem 0",
+                    padding: "0 1.25rem 0",
                     borderTop: "1px dashed var(--color-border)",
                     zIndex: 2,
                 }}
@@ -331,6 +340,19 @@ export default function ProductShowcase() {
         @keyframes mainSway {
           0%, 100% { transform: rotate(var(--tilt)) translateY(0px); }
           50% { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-8px); }
+        }
+
+        @media (max-width: 640px) {
+          .showcase-backdrop { display: none; }
+          .showcase-section { padding: 1.25rem 0 2rem; }
+          .showcase-stage { padding: 0 0.25rem; }
+          .showcase-arrow { flex-shrink: 0; }
+          .showcase-accent { transform: scale(0.75); }
+        }
+
+        @media (max-width: 380px) {
+          .showcase-arrow { width: 32px !important; height: 32px !important; }
+          .showcase-accent { transform: scale(0.6); }
         }
       `}</style>
         </section>

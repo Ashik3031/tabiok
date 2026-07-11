@@ -65,7 +65,7 @@ function Home() {
                 Our range
               </p>
               <h2 className="brand-heading mt-2 text-3xl md:text-4xl text-[color:var(--color-forest-900)]">
-                Find your supplement.
+                Discover Authentic Flavours.
               </h2>
             </div>
 
@@ -141,33 +141,55 @@ function Home() {
         <Bannersection />
 
         {/* ── Brand Story stat block ── */}
-        <section className="section-shell reveal rounded-[28px] bg-[color:var(--color-forest-900)] p-8 text-[color:var(--color-cream-50)] md:p-10 mt-6">
-          <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[color:var(--color-gold-300)]">
-                The taste of Malabar
-              </p>
-              <h2 className="brand-heading mt-3 text-3xl sm:text-4xl">
-                Rooted in Kerala, crafted for the modern table.
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm sm:text-base text-[color:var(--color-cream-100)]">
-                Thabioka brings together traditional spice blends, ready-to-cook meats and instant biriyani formats in premium export-ready packaging.
+       <section className="mt-6">
+  <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="rounded-3xl bg-[color:var(--color-forest-900)] px-6 py-10 text-[color:var(--color-cream-50)] sm:px-8 lg:px-12">
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
+        {/* Content */}
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[color:var(--color-gold-300)]">
+            The Taste of Malabar
+          </p>
+
+          <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            Rooted in Kerala,
+            <br className="hidden sm:block" />
+            Crafted for Every Table.
+          </h2>
+
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[color:var(--color-cream-100)] sm:text-base">
+            Premium spices, ready-to-cook products, and authentic biriyani
+            essentials made with traditional recipes and modern quality
+            standards.
+          </p>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            { value: "6–12", label: "Months Shelf Life" },
+            { value: "100%", label: "Preservative Free" },
+            { value: "Export", label: "Ready" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center"
+            >
+              <h3 className="text-xl font-semibold sm:text-2xl">
+                {item.value}
+              </h3>
+
+              <p className="mt-2 text-[11px] uppercase tracking-wider text-[color:var(--color-cream-100)] sm:text-xs">
+                {item.label}
               </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-              {[
-                ["6–12", "months\nshelf life"],
-                ["100%", "preservative\nfree"],
-                ["Export", "ready"],
-              ].map(([value, label]) => (
-                <div key={label} className="flex flex-col items-center justify-center h-full rounded-[18px] border border-white/15 bg-white/10 p-4 text-center">
-                  <div className="brand-heading text-2xl whitespace-pre-line">{value}</div>
-                  <div className="mt-1 text-sm uppercase tracking-[0.18em] text-[color:var(--color-cream-100)] whitespace-pre-line">{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
         <NewsletterSignup />
       </div>
