@@ -58,8 +58,8 @@ const allowedOrigins = [
   'http://localhost:5174',
   'http://localhost:5175',
    
- "https://thabiokaluxurycloset.com",
- "https://admin.thabiokaluxurycloset.com",
+ "http://thabioka.xyraco.com/",
+ "http://adthabioka.xyraco.com/login",
  "https://www.thabiokaluxurycloset.com"
  
 ];
